@@ -3227,3 +3227,119 @@ ol {
   .signal-card { transform: none !important; }
 }
 
+
+
+/* Profile-listed case-study artwork: academic signals and health navigation. */
+.art-acade,
+.art-mednexus {
+  position: relative;
+  display: grid;
+  min-height: 245px;
+  overflow: hidden;
+  align-items: center;
+  justify-items: center;
+  background: #20251f;
+  color: #e9e2d2;
+}
+.art-acade::before,
+.art-mednexus::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  opacity: 0.18;
+  background-image: linear-gradient(rgba(233,226,210,.22) 1px, transparent 1px), linear-gradient(90deg, rgba(233,226,210,.22) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+.art-acade { background: linear-gradient(135deg, #18221d, #344238 58%, #20251f); }
+.art-mednexus { background: radial-gradient(circle at 52% 48%, rgba(151,190,175,.2), transparent 46%), linear-gradient(135deg, #172625, #233c3b 58%, #182322); }
+.art-acade .art-kicker,
+.art-mednexus .art-kicker {
+  position: absolute;
+  z-index: 2;
+  top: 17px;
+  left: 18px;
+  color: rgba(233,226,210,.66);
+  font: 9px/1.4 "IBM Plex Mono", monospace;
+  letter-spacing: .1em;
+}
+.acade-report {
+  position: relative;
+  z-index: 1;
+  width: min(78%, 380px);
+  padding: 18px;
+  border: 1px solid rgba(220,209,184,.42);
+  background: rgba(19,27,23,.76);
+  box-shadow: 12px 16px 0 rgba(0,0,0,.16);
+  transform: rotate(-2deg);
+}
+.acade-report-head,
+.acade-labels,
+.acade-route {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font: 8px/1.4 "IBM Plex Mono", monospace;
+  letter-spacing: .06em;
+}
+.acade-report-head { padding-bottom: 11px; border-bottom: 1px solid rgba(220,209,184,.25); }
+.acade-report-head span { color: #c0b99e; }
+.acade-score { display: flex; align-items: baseline; gap: 9px; margin-top: 15px; }
+.acade-score strong { font: 400 36px/.95 "Instrument Serif", Georgia, serif; color: #d7d4a9; }
+.acade-score em { color: rgba(233,226,210,.55); font: normal 8px "IBM Plex Mono", monospace; }
+.acade-bars { display: flex; align-items: end; gap: 5px; height: 56px; margin: 15px 0 8px; }
+.acade-bars i { flex: 1; height: 36%; background: #9cae92; opacity: .7; }
+.acade-bars i:nth-child(2) { height: 64%; }
+.acade-bars i:nth-child(3) { height: 49%; }
+.acade-bars i:nth-child(4) { height: 78%; }
+.acade-bars i:nth-child(5) { height: 58%; }
+.acade-bars i:nth-child(6) { height: 88%; }
+.acade-bars i:nth-child(7) { height: 43%; }
+.acade-bars i:nth-child(8) { height: 69%; }
+.acade-labels { color: rgba(233,226,210,.46); font-size: 7px; }
+.acade-route { margin-top: 16px; padding-top: 10px; border-top: 1px solid rgba(220,209,184,.25); }
+.acade-route span { color: rgba(233,226,210,.55); }
+.acade-route b { color: #d5cda1; font-weight: 500; }
+.mednexus-orbit {
+  position: absolute;
+  width: 180px;
+  aspect-ratio: 1;
+  border: 1px solid rgba(172,207,191,.28);
+  border-radius: 50%;
+  box-shadow: 0 0 0 20px rgba(172,207,191,.035), 0 0 0 42px rgba(172,207,191,.025);
+}
+.mednexus-cross {
+  position: absolute;
+  display: grid;
+  width: 74px;
+  height: 74px;
+  place-items: center;
+  border: 1px solid rgba(191,221,204,.55);
+  border-radius: 50%;
+  background: rgba(173,206,189,.12);
+  box-shadow: 0 0 45px rgba(161,208,186,.12);
+}
+.mednexus-cross i,
+.mednexus-cross b { position: absolute; display: block; width: 28px; height: 5px; border-radius: 4px; background: #c4ddc9; }
+.mednexus-cross b { transform: rotate(90deg); }
+.mednexus-panel {
+  position: relative;
+  z-index: 2;
+  width: min(70%, 290px);
+  margin-left: 110px;
+  padding: 14px 16px;
+  border: 1px solid rgba(203,224,210,.4);
+  background: rgba(17,34,32,.85);
+  box-shadow: 10px 12px 0 rgba(0,0,0,.14);
+}
+.mednexus-panel > span { display: block; color: rgba(222,237,226,.5); font: 8px "IBM Plex Mono", monospace; letter-spacing: .1em; }
+.mednexus-panel strong { display: block; margin: 7px 0 12px; color: #e0eadf; font: 600 22px/1 "Bricolage Grotesque Variable", sans-serif; letter-spacing: -.05em; }
+.mednexus-panel strong span { color: #a6c7b0; }
+.mednexus-panel div { padding: 6px 0; border-top: 1px solid rgba(203,224,210,.17); color: rgba(222,237,226,.72); font: 8px "IBM Plex Mono", monospace; }
+.mednexus-panel div i { margin-right: 7px; color: #abcbb5; font-style: normal; }
+@media (max-width: 680px) {
+  .art-acade, .art-mednexus { min-height: 210px; }
+  .acade-report { width: 82%; padding: 14px; }
+  .mednexus-panel { margin-left: 78px; width: min(76%, 280px); }
+}
