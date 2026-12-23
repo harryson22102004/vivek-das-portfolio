@@ -3232,9 +3232,11 @@ ol {
 /* Profile-listed case-study artwork: academic signals and health navigation. */
 .art-acade,
 .art-mednexus {
-  position: relative;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
   display: grid;
-  min-height: 245px;
+  min-height: 0;
   overflow: hidden;
   align-items: center;
   justify-items: center;
