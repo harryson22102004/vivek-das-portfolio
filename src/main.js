@@ -5,6 +5,7 @@ import '@fontsource/instrument-serif/400-italic.css';
 import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/500.css';
 import './style.css';
+import { initFieldJournal } from './field-journal.js';
 
 import { initSphereScene } from './scene.js';
 import { initSignalField } from './lab.js';
@@ -244,8 +245,8 @@ const PROJECTS = [
     problem:
       'Most translation tooling is optimised for a handful of high-resource languages. Indian and indigenous languages are often left with small scratch models that produce unusable output — and nobody measures the gap honestly.',
     built:
-      'A data-centric translation research project with reproducible evaluation. Fine-tuned and evaluated Bengali → English and Marathi → English models, reported BLEU and chrF++ against real benchmarks, and documented why a small scratch model is not good enough. The model checkpoint is published on Hugging Face and the evaluation suite has 19 passing tests.',
-    note: 'Reported metrics come from the BOHOK README: Bengali → English BLEU 22.58 / chrF++ 44.22; Marathi → English BLEU 27.32 / chrF++ 39.29.',
+      'A data audit, preparation pipeline, CPU training pilot, and reproducible evaluation suite. Bengali → English and Marathi → English scores are from the unmodified Helsinki-NLP OPUS-MT baselines on a 40-sentence OPUS-100 sample; they are not fine-tuned-model results. The separate scratch pilot for low-resource languages remains exploratory, with weak held-out scores documented in the repository.',
+    note: 'The 22.58 / 44.22 Bengali and 27.32 / 39.29 Marathi BLEU / chrF++ scores are OPUS-MT baseline results on a 40-sentence OPUS-100 sample—not a claim of fine-tuning or production translation quality. The low-resource scratch pilot is explicitly marked as not yet usable.',
     links: [
       { label: 'View source', href: 'https://github.com/harryson22102004/bohok', external: true },
       { label: 'Model checkpoint', href: 'https://huggingface.co/vivekharry/bohok-indic-translation', external: true },
@@ -509,7 +510,7 @@ function renderWork() {
   const moreCard = `
     <article class="bento-card bento-card--wide bento-card--more" data-category="extra">
       <div class="art art-more" aria-hidden="true">
-        <span class="more-count">162</span>
+        <span class="more-count">OPEN</span>
         <span class="more-orbit"></span>
       </div>
       <div class="bento-meta">
@@ -518,7 +519,7 @@ function renderWork() {
       </div>
       <div class="bento-body">
         <h3 class="bento-title">The archive keeps growing.</h3>
-        <p class="bento-desc">162 public repositories. Experiments in compilers, CUDA, LLMs, vision, systems, and the web.</p>
+        <p class="bento-desc">An open archive of experiments in compilers, CUDA, LLMs, vision, systems, and the web.</p>
         <a class="bento-cta" href="https://github.com/harryson22102004" target="_blank" rel="noopener noreferrer">
           Browse all repositories <span class="arrow" aria-hidden="true">↗</span>
         </a>
@@ -781,6 +782,7 @@ async function boot() {
   initHeader();
   initMenu();
   initCopyEmail();
+  initFieldJournal();
   initReveal();
 
   // Start with Ember / Grotesk before WebGL paints so the first frame matches.
