@@ -16,8 +16,8 @@ const TILE_THEMES = [
   { bg: '#11130e', fg: '#f4f1ea', accent: '#d7ff3f', title: 'Fit Check', kicker: 'FACE ATTENDANCE', kind: 'scan', grid: false },
   { bg: '#17132a', fg: '#f4f1ea', accent: '#a78bfa', title: 'Fraud Engine', kicker: 'REAL-TIME ML', kind: 'bars', grid: true },
   { bg: '#6f8cff', fg: '#0b0b0c', accent: '#0b0b0c', title: 'Cloud Native', kicker: 'K8S / AZURE', kind: 'stack', grid: false },
-  { bg: '#18181b', fg: '#f4f1ea', accent: '#ff5b35', title: 'Build loop', kicker: 'FIELD NOTES', kind: 'quote', grid: true },
-  { bg: '#f4f1ea', fg: '#151412', accent: '#6f8cff', title: 'Agent orchestra', kicker: 'STATE / TOOLS', kind: 'signal', grid: false },
+  { bg: '#1b2822', fg: '#e9e2d2', accent: '#b9c99a', title: 'Acade Guard', kicker: 'ACADEMIC SIGNALS', kind: 'academic', grid: true },
+  { bg: '#172625', fg: '#e6eee5', accent: '#a6c7b0', title: 'MedNexus', kicker: 'CARE NAVIGATION', kind: 'care', grid: false },
 ];
 
 function mulberry32(seed) {
@@ -339,6 +339,59 @@ function drawTile(theme, tileNo) {
       ctx.arc(x, 184 + Math.sin(x * 0.052 + 1.3) * 17, 5, 0, Math.PI * 2);
       ctx.fill();
     });
+  }
+
+  if (theme.kind === 'academic') {
+    ctx.fillStyle = theme.fg;
+    ctx.font = '500 11px "IBM Plex Mono", monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText('ACADEMIC SIGNALS', 24, 104);
+    ctx.fillStyle = theme.accent;
+    ctx.font = '400 49px "Instrument Serif", serif';
+    ctx.fillText('EARLY', 24, 164);
+    ctx.fillText('SUPPORT', 24, 210);
+    const heights = [32, 54, 42, 72, 58, 88, 48];
+    heights.forEach((h, i) => {
+      ctx.fillStyle = theme.accent;
+      ctx.globalAlpha = 0.36 + i * 0.07;
+      ctx.fillRect(24 + i * 34, 264 - h, 19, h);
+    });
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = theme.accent;
+    ctx.globalAlpha = 0.35;
+    ctx.beginPath();
+    ctx.moveTo(20, 266);
+    ctx.lineTo(260, 266);
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+    ctx.font = '500 9px "IBM Plex Mono", monospace';
+    ctx.fillStyle = theme.fg;
+    ctx.fillText('GPA / ATTENDANCE / BACKLOGS', 24, 286);
+  }
+
+  if (theme.kind === 'care') {
+    ctx.strokeStyle = theme.accent;
+    ctx.lineWidth = 1.5;
+    ctx.globalAlpha = 0.55;
+    [46, 66, 86].forEach((r) => {
+      ctx.beginPath();
+      ctx.arc(140, 166, r, 0.15, Math.PI * 2 - 0.15);
+      ctx.stroke();
+    });
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = theme.accent;
+    ctx.beginPath();
+    ctx.arc(140, 166, 34, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#172625';
+    ctx.fillRect(133, 146, 14, 40);
+    ctx.fillRect(120, 159, 40, 14);
+    ctx.fillStyle = theme.fg;
+    ctx.font = '500 9px "IBM Plex Mono", monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('TRIAGE / OCR / CARE', 140, 258);
+    ctx.fillStyle = theme.accent;
+    ctx.fillRect(28, 278, 52, 3);
   }
 
   /* ── Header and footer type ── */
