@@ -39,14 +39,16 @@ const NOTES = [
 
 function makeMarkup() {
   const noteButtons = NOTES.map(function (note, index) {
-    return '<button class="field-note" type="button" data-note-index="' + index + '" aria-pressed="' + (index === 0 ? 'true' : 'false') + '">' +
-      '<span class="field-note-top"><span>RECORD 0' + (index + 1) + '</span><span>' + note.date + '</span></span>' +
-      '<span class="field-note-title">' + note.title + '</span>' +
-      '<span class="field-note-status">' + note.status + '</span>' +
-      '<span class="field-note-summary">' + note.summary + '</span>' +
-      '<span class="field-note-detail">' + note.detail + '</span>' +
-      '<span class="field-note-link">' + note.hrefLabel + ' ↗</span>' +
-      '</button>';
+    return '<article class="field-note">' +
+      '<button class="field-note-select" type="button" data-note-index="' + index + '" aria-pressed="' + (index === 0 ? 'true' : 'false') + '">' +
+        '<span class="field-note-top"><span>RECORD 0' + (index + 1) + '</span><span>' + note.date + '</span></span>' +
+        '<span class="field-note-title">' + note.title + '</span>' +
+        '<span class="field-note-status">' + note.status + '</span>' +
+        '<span class="field-note-summary">' + note.summary + '</span>' +
+        '<span class="field-note-detail">' + note.detail + '</span>' +
+      '</button>' +
+      '<a class="field-note-link" href="' + note.href + '" target="_blank" rel="noopener noreferrer">' + note.hrefLabel + ' ↗</a>' +
+    '</article>';
   }).join('');
 
   return '<div class="field-journal-inner">' +
@@ -285,6 +287,7 @@ function initWorkbench(section) {
         card.position.y = active ? 0.31 : 0.17;
         card.scale.setScalar(active ? 1.045 : 1);
       });
+      render();
     }
 
     function resize() {
@@ -365,12 +368,13 @@ function initWorkbench(section) {
         autoRotate = !autoRotate;
         motionButton.textContent = autoRotate ? 'AUTO ROTATION · ON' : 'AUTO ROTATION · OFF';
         motionButton.setAttribute('aria-pressed', String(autoRotate));
-        if (autoRotate && !raf) animate();
         if (!autoRotate) {
           cancelAnimationFrame(raf);
           raf = 0;
           render();
         } else {
+          cancelAnimationFrame(raf);
+          raf = 0;
           animate();
         }
       });
@@ -429,7 +433,8 @@ export function initFieldJournal() {
   function select(index) {
     noteButtons.forEach(function (button, i) {
       const active = i === index;
-      button.classList.toggle('is-active', active);
+      const card = button.closest('.field-note');
+      if (card) card.classList.toggle('is-active', active);
       button.setAttribute('aria-pressed', String(active));
     });
     indexButtons.forEach(function (button, i) {
@@ -443,15 +448,6 @@ export function initFieldJournal() {
   noteButtons.forEach(function (button, index) {
     button.addEventListener('click', function () {
       select(index);
-    });
-    button.addEventListener('dblclick', function () {
-      window.open(NOTES[index].href, '_blank', 'noopener,noreferrer');
-    });
-    button.addEventListener('keydown', function (event) {
-      if (event.key === 'Enter') {
-        event.preventDefault();
-        window.open(NOTES[index].href, '_blank', 'noopener,noreferrer');
-      }
     });
   });
 
