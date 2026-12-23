@@ -460,22 +460,10 @@ export function initFieldJournal() {
   initWorkbench(section);
   select(0);
 
-  const revealNodes = section.querySelectorAll('.field-journal-topline, .field-journal-heading, .field-journal-grid, .field-journal-foot');
-  revealNodes.forEach(function (node) {
-    node.classList.add('reveal');
-    if (!('IntersectionObserver' in window)) node.classList.add('is-visible');
-  });
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.08 });
-    revealNodes.forEach(function (node) { observer.observe(node); });
-  }
+  section.querySelectorAll('.field-journal-topline, .field-journal-heading, .field-journal-grid, .field-journal-foot')
+    .forEach(function (node) {
+      node.classList.add('reveal');
+    });
 
   window.addEventListener('pagehide', function () {
     if (section._fieldJournalCleanup) section._fieldJournalCleanup();
