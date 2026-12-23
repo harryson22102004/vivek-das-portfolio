@@ -25,6 +25,8 @@ Source: [Vivek Das public LinkedIn profile](https://www.linkedin.com/in/vivek-da
 - [BOHOK](https://github.com/harryson22102004/bohok): Bengali/Marathi reported metrics are from unmodified Helsinki-NLP OPUS-MT baselines on a 40-sentence OPUS-100 sample. The low-resource scratch pilot is weak and is not represented as a working translation model.
 - [Fit Check](https://github.com/harryson22102004/fit-check): face-recognition attendance application with local SQLite storage and CSV/PDF report exports.
 - [Multi-Agent Collaborative AI System](https://github.com/harryson22102004/Multi-Agent-Collaborative-AI-System): a LangGraph workflow with planner, researcher, coder, and reviewer roles. The coder drafts a proposal; it does not execute arbitrary code.
+- **Acade Guard**: listed under Projects on the public LinkedIn profile. The description covers academic-risk classification using GPA, attendance, and backlogs; role-based dashboards; and counselling workflows. No public source repository or demo URL was attached to the entry at review time.
+- **MedNexus**: listed under Projects on the public LinkedIn profile. The description covers symptom triage, medical-file analysis, prescription OCR, drug-interaction checking, and care-finding. No public source repository was linked; the portfolio labels it as a profile-listed project and makes no claim of clinical validation.
 
 Other source links remain on the individual case notes. A private/proposal build such as NeuralRAG is not presented as a public source repository.
 
