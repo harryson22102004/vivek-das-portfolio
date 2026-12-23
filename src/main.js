@@ -329,6 +329,61 @@ const PROJECTS = [
       { label: 'View source', href: 'https://github.com/harryson22102004/Cloud-Native-Microservices-App', external: true },
     ],
   },
+
+  {
+    id: 'acadeguard',
+    no: '09',
+    title: 'Acade Guard',
+    kind: 'Education Intelligence',
+    year: '2026',
+    category: 'product',
+    size: 'wide',
+    art: 'acade',
+    flag: 'Profile-listed project',
+    desc: 'Student-risk signals from grades, attendance, and backlogs.',
+    tagline: 'An early-warning system for academic support — not a verdict.',
+    stack: ['Python API', 'Machine Learning', 'Role-based UI', 'Vercel'],
+    metrics: [
+      ['GPA + attendance', 'student signals'],
+      ['High / medium / low', 'risk classification'],
+      ['Counselling', 'intervention workflow'],
+    ],
+    problem:
+      'Academic risk is rarely visible in a single number. A change in attendance, a backlog, and a falling GPA can point to a student who needs support before the semester is lost.',
+    built:
+      'The public LinkedIn project entry describes a full-stack system that analyses GPA, attendance, and backlogs with a trained machine-learning model. It includes role-based administrator and student dashboards, high / medium / low risk labels, AI-generated intervention suggestions, and a counselling-management workflow backed by a serverless Python API.',
+    note: 'Listed in the public LinkedIn Projects section. No public source repository or demo link was attached to the profile entry at review time.',
+    links: [
+      { label: 'LinkedIn project listing', href: 'https://www.linkedin.com/in/vivek-das-1127a0368/', external: true },
+    ],
+  },
+  {
+    id: 'mednexus',
+    no: '10',
+    title: 'MedNexus',
+    kind: 'Healthcare Product',
+    year: '2026',
+    category: 'product',
+    size: 'std',
+    art: 'mednexus',
+    flag: 'Profile-listed project',
+    desc: 'A unified workspace for symptom triage, health documents, and care navigation.',
+    tagline: 'Connect a symptom, a document, and the next useful step.',
+    stack: ['React / Vite', 'FastAPI', 'Gemini workflows', 'OCR'],
+    metrics: [
+      ['Symptom triage', 'health information'],
+      ['Prescription OCR', 'document intake'],
+      ['Care-finding', 'navigation tools'],
+    ],
+    problem:
+      'Health information can be scattered across symptoms, reports, prescriptions, and different care-finding tools. The project listing frames MedNexus as one place to bring those workflows together.',
+    built:
+      'The public LinkedIn project entry describes a React / Vite frontend with a FastAPI backend and Gemini-powered workflows for symptom triage, medical-file analysis, prescription OCR, drug-interaction checking, disease-detection and genomics insights, and care-finding. It also describes a live health-check experience.',
+    note: 'Listed in the public LinkedIn Projects section. This is a portfolio project description, not a claim of clinical validation, regulatory clearance, or diagnostic use; no public source repository was linked in the profile entry.',
+    links: [
+      { label: 'LinkedIn project listing', href: 'https://www.linkedin.com/in/vivek-das-1127a0368/', external: true },
+    ],
+  },
 ];
 
 /* ─────────────────────────────────────────────────────────────
@@ -463,6 +518,34 @@ function artFor(type) {
             <svg viewBox="0 0 260 170" preserveAspectRatio="none">
               <path d="M78 42 H170 M78 42 L118 92 M170 42 L158 110 M118 92 H158" fill="none" stroke="rgba(124,150,255,.7)" stroke-width="1.5" stroke-dasharray="5 6"/>
             </svg>
+          </div>
+        </div>`;
+
+    case 'acade':
+      return `
+        <div class="art art-acade">
+          <span class="art-kicker">EARLY SUPPORT / NOT A VERDICT</span>
+          <div class="acade-report">
+            <div class="acade-report-head"><b>ACADEMIC SIGNALS</b><span>01 / 03</span></div>
+            <div class="acade-score"><strong>RISK</strong><em>CLASSIFIER</em></div>
+            <div class="acade-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="acade-labels"><span>ATTENDANCE</span><span>GPA</span><span>BACKLOGS</span></div>
+            <div class="acade-route"><span>SUPPORT SIGNAL</span><b>→ COUNSELLING</b></div>
+          </div>
+        </div>`;
+
+    case 'mednexus':
+      return `
+        <div class="art art-mednexus">
+          <span class="art-kicker">CARE INFORMATION / ONE WORKSPACE</span>
+          <div class="mednexus-orbit" aria-hidden="true"></div>
+          <div class="mednexus-cross" aria-hidden="true"><i></i><b></b></div>
+          <div class="mednexus-panel">
+            <span>INTAKE / 001</span>
+            <strong>MED<span>NEXUS</span></strong>
+            <div><i>01</i> SYMPTOM TRIAGE</div>
+            <div><i>02</i> PRESCRIPTION OCR</div>
+            <div><i>03</i> CARE NAVIGATION</div>
           </div>
         </div>`;
 
